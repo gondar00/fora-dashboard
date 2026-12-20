@@ -1,0 +1,30 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to staging EC2
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.STAGING_HOST }}
+          username: ec2-user
+          key: ${{ secrets.STAGING_SSH_KEY }}
+          script: |
+            cd /home/ec2-user/fora-dashboard
+            git pull origin main
+            cd deployment/docker_compose
+            sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml build
+            sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml up -d
+            sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml ps
+          script_stop: true
+          command_timeout: 30m
