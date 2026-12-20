@@ -60,7 +60,7 @@ describe("Talk to sales panel", () => {
       message: "Pricing?",
       source: "corner",
     });
-    await user.click(screen.getByRole("button", { name: "Back to Onyx" }));
+    await user.click(screen.getByRole("button", { name: "Back to Fora" }));
     expect(onClose).toHaveBeenCalled();
   });
 

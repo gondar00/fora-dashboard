@@ -163,7 +163,7 @@ describe("Pending request", () => {
     expect(announcement()).toHaveTextContent(
       "Approval requested: Create issue"
     );
-    expect(screen.getByText("Onyx wants to run Create issue")).toBeVisible();
+    expect(screen.getByText("Fora wants to run Create issue")).toBeVisible();
     expect(screen.getByText("Fix login")).toBeVisible();
     expect(screen.getByText("bug, p1")).toBeVisible();
   });
@@ -665,7 +665,7 @@ describe("A scheduled task's creation request", () => {
     );
     expect(screen.getByText("Every 2 hours · America/New_York")).toBeVisible();
     // The headline stays on one line; a cut one shows in a tooltip.
-    expect(screen.getByText("Onyx wants to create an automation")).toHaveClass(
+    expect(screen.getByText("Fora wants to create an automation")).toHaveClass(
       "truncate"
     );
     expect(screen.getByText("Every 2 hours · America/New_York")).toHaveClass(

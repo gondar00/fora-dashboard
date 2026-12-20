@@ -76,8 +76,8 @@ def _build_provider_extra_headers(
 
     elif provider == LlmProviderNames.OPENROUTER:
         return {
-            "HTTP-Referer": "https://onyx.app",
-            "X-Title": "Onyx",
+            "HTTP-Referer": "https://fora.run",
+            "X-Title": "Fora",
         }
 
     return {}

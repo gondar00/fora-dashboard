@@ -8,7 +8,7 @@ import {
 
 const COPY = {
   organization: { title: "From your organization", all: "All of ours" },
-  onyx: { title: "From Onyx" },
+  onyx: { title: "From Fora" },
 };
 const library: MarketplaceFilterOption = {
   value: "library",
@@ -22,7 +22,7 @@ const upload: MarketplaceFilterOption = {
 };
 const builtIn: MarketplaceFilterOption = {
   value: "builtin",
-  title: "Onyx library",
+  title: "Fora library",
   owner: "onyx",
 };
 
@@ -39,7 +39,7 @@ test("an owner's row that keeps all its marketplaces shows only beside another o
   ]);
   expect(values([library, upload, builtIn])).toEqual([
     ["From your organization", ["owner:organization", "library", "upload"]],
-    ["From Onyx", ["builtin"]],
+    ["From Fora", ["builtin"]],
   ]);
   expect(values([])).toEqual([]);
 });

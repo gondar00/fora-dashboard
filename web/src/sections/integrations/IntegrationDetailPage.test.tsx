@@ -143,10 +143,10 @@ async function confirmSignInChange(u: ReturnType<typeof user>) {
 
 const METHOD = copy.signIn.method.title;
 const CLIENT = copy.signIn.oauth.providerMode.title;
-const ONYX_CLIENT = "Onyx's client";
+const ONYX_CLIENT = "Fora's client";
 const OWN_CLIENT = "Enter client ID and secret";
 
-/** Picks the sign-in method, then whose account Onyx uses when asked. */
+/** Picks the sign-in method, then whose account Fora uses when asked. */
 async function chooseSignIn(
   u: ReturnType<typeof user>,
   view: ReturnType<typeof within>,
@@ -161,7 +161,7 @@ async function chooseSignIn(
   if (account) await u.click(view.getByRole("tab", { name: account }));
 }
 
-/** Switches a catalog app between Onyx's client and the organization's
+/** Switches a catalog app between Fora's client and the organization's
  * own app. */
 async function toggleOwnClient(
   u: ReturnType<typeof user>,
@@ -1493,7 +1493,7 @@ test("disables the controls when the admin cannot manage it", async () => {
   ).not.toBeInTheDocument();
 });
 
-test("hides Delete for an app that Onyx provides", async () => {
+test("hides Delete for an app that Fora provides", async () => {
   mockFetch({ [URL_DETAIL]: makeDetail({ can_delete: false }) });
   open();
   const view = await inPanel();
@@ -1908,7 +1908,7 @@ test("a user who cannot manage the integration has no title edit", async () => {
   ).not.toBeInTheDocument();
 });
 
-test("offers the Onyx login sign-in for an MCP server", async () => {
+test("offers the Fora login sign-in for an MCP server", async () => {
   mockGlobalHolder = true;
   mockFetch({
     [URL_DETAIL]: makeDetail({
@@ -1921,10 +1921,10 @@ test("offers the Onyx login sign-in for an MCP server", async () => {
   open("configuration");
   const view = await inPanel();
   await u.click(await view.findByRole("combobox", { name: METHOD }));
-  expect(optionStarting("Pass-through (Onyx login)")).toBeInTheDocument();
+  expect(optionStarting("Pass-through (Fora login)")).toBeInTheDocument();
 });
 
-test("a saved Onyx login stays a choice after another method is picked", async () => {
+test("a saved Fora login stays a choice after another method is picked", async () => {
   mockFetch({
     [URL_DETAIL]: makeDetail({
       kind: "api",
@@ -1940,10 +1940,10 @@ test("a saved Onyx login stays a choice after another method is picked", async (
   open("configuration");
   const view = await inPanel();
   expect(await view.findByRole("combobox", { name: METHOD })).toHaveValue(
-    "Pass-through (Onyx login)"
+    "Pass-through (Fora login)"
   );
 
-  // A saved Onyx login stays a choice, so the admin can switch back to it.
+  // A saved Fora login stays a choice, so the admin can switch back to it.
   await chooseSignIn(u, view, "OAuth", "Organization");
   await u.click(view.getByRole("combobox", { name: METHOD }));
   expect(optionStarting("Pass-through")).toBeInTheDocument();
@@ -2138,7 +2138,7 @@ test("each section's footer shows only with a change in that section", async () 
   expect(description).toBeEnabled();
 });
 
-test("a saved server URL in another form than Onyx writes shows no change on load", async () => {
+test("a saved server URL in another form than Fora writes shows no change on load", async () => {
   const fetchMock = mockFetch({
     [URL_DETAIL]: makeDetail({
       config: {
@@ -2521,7 +2521,7 @@ test.each([
     undefined,
     "https://pets.example.com/api/v3",
   ],
-  // Against the URL where Onyx found the spec, under it or after a redirect.
+  // Against the URL where Fora found the spec, under it or after a redirect.
   [
     "https://pets.example.com/docs",
     "api",
@@ -4923,7 +4923,7 @@ const GOOGLE_ENTRY_PRODUCTS: CatalogIntegrationView = {
   ],
 };
 
-test("a catalog integration on Onyx's own client switches to the organization's own client", async () => {
+test("a catalog integration on Fora's own client switches to the organization's own client", async () => {
   const fetchMock = mockFetch({
     [URL_DETAIL]: googleDetail(null),
     [`PATCH ${URL_DETAIL}`]: googleDetail("own-id"),
@@ -5009,7 +5009,7 @@ test("a sign-in save keeps an app off that the admin left off", async () => {
   expect(patchBodies(fetchMock)[0]).not.toHaveProperty("config");
 });
 
-test("a catalog integration that goes back to Onyx's own client turns off the products that the client cannot use", async () => {
+test("a catalog integration that goes back to Fora's own client turns off the products that the client cannot use", async () => {
   const detail = googleDetail("own-id");
   if (detail.config.shape !== "mcp_server")
     throw new Error("not an MCP server");
@@ -5342,7 +5342,7 @@ test("a catalog integration on its own client replaces the secret and keeps the 
   });
 });
 
-test("a catalog integration saved on Onyx's own client takes the organization's client when Onyx's client is gone", async () => {
+test("a catalog integration saved on Fora's own client takes the organization's client when Fora's client is gone", async () => {
   const fetchMock = mockFetch({
     [URL_DETAIL]: googleDetail(null),
     [`PATCH ${URL_DETAIL}`]: googleDetail("own-id"),
@@ -5492,7 +5492,7 @@ test("a client change keeps the saved transport of a catalog integration", async
   const u = user();
   open("configuration");
   const view = await inPanel();
-  // Onyx's own client cannot serve Drive, so the save turns it off.
+  // Fora's own client cannot serve Drive, so the save turns it off.
   await view.findByRole("combobox", { name: CLIENT });
   await toggleOwnClient(u, view);
   await u.click(view.getByRole("button", { name: "Save the sign-in" }));

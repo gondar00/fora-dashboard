@@ -1,5 +1,5 @@
 import { ValidSources } from "@/lib/connectors/types/source";
-import { OnyxDocument } from "@/lib/search/types";
+import { ForaDocument } from "@/lib/search/types";
 import {
   countDocumentsBySource,
   documentMatchesAnySource,
@@ -7,7 +7,7 @@ import {
   openDocument,
 } from "./utils";
 
-function makeDocument(overrides: Partial<OnyxDocument>): OnyxDocument {
+function makeDocument(overrides: Partial<ForaDocument>): ForaDocument {
   return {
     document_id: "doc-1",
     semantic_identifier: "doc.pdf",

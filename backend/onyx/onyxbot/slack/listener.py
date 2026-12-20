@@ -824,12 +824,12 @@ def prefilter_requests(req: SocketModeRequest, client: TenantSocketModeClient) -
             if bot_token_bot_id and bot_token_bot_id in event_bot_id:
                 is_onyx_bot_msg = True
 
-            # OnyxBot should never respond to itself
+            # ForaBot should never respond to itself
             if is_onyx_bot_msg:
-                logger.info("Ignoring message from OnyxBot (self-message)")
+                logger.info("Ignoring message from ForaBot (self-message)")
                 return False
 
-            # DMs with the bot don't pick up the @OnyxBot so we have to keep the
+            # DMs with the bot don't pick up the @ForaBot so we have to keep the
             # caught events_api
             if is_tagged and not is_dm:
                 # Let the tag flow handle this case, don't reply twice
@@ -893,14 +893,14 @@ def prefilter_requests(req: SocketModeRequest, client: TenantSocketModeClient) -
 
         if not channel:
             channel_specific_logger.error(
-                "Received OnyxBot command without channel - skipping"
+                "Received ForaBot command without channel - skipping"
             )
             return False
 
         sender = req.payload.get("user_id")
         if not sender:
             channel_specific_logger.error(
-                "Cannot respond to OnyxBot command without sender to respond to."
+                "Cannot respond to ForaBot command without sender to respond to."
             )
             return False
 
@@ -986,7 +986,7 @@ def build_request_details(
                     tagged = True
 
         if tagged:
-            logger.debug("User tagged OnyxBot")
+            logger.debug("User tagged ForaBot")
 
         # Build Slack context for federated search
         # Get proper channel type from Slack API instead of relying on event.channel_type
@@ -1230,12 +1230,12 @@ def _extract_channel_from_request(req: SocketModeRequest) -> str | None:
 
 
 _GATED_NOTICE = (
-    "Your organization's subscription has expired. Please contact your Onyx "
+    "Your organization's subscription has expired. Please contact your Fora "
     "administrator to restore access."
 )
 _READ_ONLY_NOTICE = (
-    "Your organization's Onyx playground trial has ended, so the bot is paused. "
-    "Please contact your Onyx administrator."
+    "Your organization's Fora playground trial has ended, so the bot is paused. "
+    "Please contact your Fora administrator."
 )
 
 

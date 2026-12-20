@@ -946,7 +946,7 @@ test.each([
           display_name: "Web search",
           arguments: { query: "onyx" },
           agent_name: null,
-          app_name: "Onyx",
+          app_name: "Fora",
         },
       },
       ...(outcome === null
@@ -970,7 +970,7 @@ test.each([
     try {
       expect(await screen.findByText(note)).toBeInTheDocument();
       expect(
-        screen.getByText(wholeText("Web search in Onyx"))
+        screen.getByText(wholeText("Web search in Fora"))
       ).toBeInTheDocument();
       expect(view.container).not.toHaveTextContent(/Searching the web/);
     } finally {

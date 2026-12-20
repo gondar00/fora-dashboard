@@ -6,13 +6,13 @@ import { useChatSessionStore } from "@/app/app/stores/useChatSessionStore";
 import type { ChatArtifactFile } from "@/lib/chat/publishedFiles";
 import { CHAT_FILES_PANEL } from "@/sections/chat/ChatRightPanel";
 import { PublishedFilesPanelContext } from "@/sections/chat/PublishedFileCards";
-import { OnyxDocument } from "@/lib/search/types";
+import { ForaDocument } from "@/lib/search/types";
 import { ValidSources } from "@/lib/connectors/types/source";
 
 const FILE_ID = "3f2a9c1e-0000-4000-8000-000000000000";
 const FILE_URL = `https://onyx.example.com/api/chat/file/${FILE_ID}`;
 
-const citedDoc: OnyxDocument = {
+const citedDoc: ForaDocument = {
   document_id: "doc_abc",
   semantic_identifier: "Quarterly Report",
   link: "https://docs.example.com/report",

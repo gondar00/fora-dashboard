@@ -20,7 +20,7 @@ jest.mock("@/lib/settings/hooks", () => ({
     plugin_sharing: mockSharing,
     plugin_hooks: mockHooks,
     enterprise: null,
-    appName: "Onyx",
+    appName: "Fora",
     vectorDbEnabled: true,
     isLoading: false,
     error: undefined,

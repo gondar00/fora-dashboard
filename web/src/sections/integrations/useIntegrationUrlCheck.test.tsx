@@ -150,8 +150,8 @@ test("a failed check keeps the typed value and its error, then Escape returns to
   await user.paste(OTHER);
   await user.keyboard("{Enter}");
 
-  calls[0]?.resolve({ error: "Onyx cannot reach it." });
-  expect(await screen.findByText("Onyx cannot reach it.")).toBeVisible();
+  calls[0]?.resolve({ error: "Fora cannot reach it." });
+  expect(await screen.findByText("Fora cannot reach it.")).toBeVisible();
   expect(input).toHaveValue(OTHER);
   expect(input).not.toHaveAttribute("readonly");
   expect(onPassed).not.toHaveBeenCalled();
@@ -159,7 +159,7 @@ test("a failed check keeps the typed value and its error, then Escape returns to
   await user.keyboard("{Escape}");
   expect(input).toHaveValue(SAVED);
   expect(input).toHaveAttribute("readonly");
-  expect(screen.queryByText("Onyx cannot reach it.")).toBeNull();
+  expect(screen.queryByText("Fora cannot reach it.")).toBeNull();
 });
 
 test("blur after a failed check returns to the checked URL with no new check", async () => {
@@ -168,8 +168,8 @@ test("blur after a failed check returns to the checked URL with no new check", a
   await user.clear(input);
   await user.paste(OTHER);
   await user.keyboard("{Enter}");
-  calls[0]?.resolve({ error: "Onyx cannot reach it." });
-  await screen.findByText("Onyx cannot reach it.");
+  calls[0]?.resolve({ error: "Fora cannot reach it." });
+  await screen.findByText("Fora cannot reach it.");
 
   await user.tab();
 

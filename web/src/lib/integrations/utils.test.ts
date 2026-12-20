@@ -33,7 +33,7 @@ describe("route ID boundary", () => {
 describe("catalog client rules", () => {
   const ENTRY = { needs_oauth_client: true, onyx_client_available: true };
 
-  test("only an entry with no Onyx client requires the own client", () => {
+  test("only an entry with no Fora client requires the own client", () => {
     expect(ownClientRequired(ENTRY)).toBe(false);
     expect(ownClientRequired({ ...ENTRY, onyx_client_available: false })).toBe(
       true

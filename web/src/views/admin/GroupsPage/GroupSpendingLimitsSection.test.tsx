@@ -43,7 +43,7 @@ test("on the playground the budgets give way to why, with no plan tag", () => {
   );
 
   expect(
-    screen.getByText(/Onyx sets the playground's limits/)
+    screen.getByText(/Fora sets the playground's limits/)
   ).toBeInTheDocument();
   expect(screen.queryByText("Enterprise Plan")).not.toBeInTheDocument();
   // Nothing is fetched for budgets that cannot be set.
@@ -62,6 +62,6 @@ test("elsewhere the group's budgets load", () => {
 
   expect(mockLimits).toHaveBeenCalledWith(7);
   expect(
-    screen.queryByText(/Onyx sets the playground's limits/)
+    screen.queryByText(/Fora sets the playground's limits/)
   ).not.toBeInTheDocument();
 });

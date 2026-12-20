@@ -183,7 +183,7 @@ const requiredShared = makeMemberIntegration({
   access: makeAccess({ state: "connected", reason: null, required: true }),
 });
 
-test("Your integrations holds what works or worked, needs-you first; From your organization holds the rest; From Onyx the catalog", async () => {
+test("Your integrations holds what works or worked, needs-you first; From your organization holds the rest; From Fora the catalog", async () => {
   mockFetch({
     "/api/integrations": [
       ...integrations,
@@ -247,7 +247,7 @@ test("Connect on an integration that needs no sign-in turns it on in one click",
   expect(window.location.pathname).toBe("/app/customize/integrations");
 });
 
-test("Connect on a From Onyx entry with one app sets it up and signs in from the click", async () => {
+test("Connect on a From Fora entry with one app sets it up and signs in from the click", async () => {
   mockCreateOnly = true;
   const events: string[] = [];
   const { tab, open } = mockSignInTab(events);
@@ -287,7 +287,7 @@ test("Connect on a From Onyx entry with one app sets it up and signs in from the
   );
 });
 
-test("while one From Onyx entry connects, every catalog Connect waits", async () => {
+test("while one From Fora entry connects, every catalog Connect waits", async () => {
   mockCreateOnly = true;
   mockSignInTab([]);
   let finish: (body: unknown) => void = () => undefined;
@@ -320,7 +320,7 @@ test("while one From Onyx entry connects, every catalog Connect waits", async ()
   );
 });
 
-test("Connect on a From Onyx entry with apps to choose, and a click on any row, open the personal setup", async () => {
+test("Connect on a From Fora entry with apps to choose, and a click on any row, open the personal setup", async () => {
   mockCreateOnly = true;
   const workspace = {
     ...NOTION_ENTRY,
@@ -361,7 +361,7 @@ test("Connect on a From Onyx entry with apps to choose, and a click on any row, 
   ).toHaveAttribute("href", "/app/customize/integrations/new?catalog=notion");
 });
 
-test("From Onyx hides entries that the user could only request, and entries whose app already signs the user in as themself", async () => {
+test("From Fora hides entries that the user could only request, and entries whose app already signs the user in as themself", async () => {
   mockFetch({
     "/api/integrations": [
       // The organization's Linear signs each user in as themself.
@@ -397,11 +397,11 @@ test("From Onyx hides entries that the user could only request, and entries whos
   ]);
 });
 
-test("an Onyx login without a working Onyx sign-in says to sign in with SSO, as an error, with no Connect", async () => {
+test("an Fora login without a working Fora sign-in says to sign in with SSO, as an error, with no Connect", async () => {
   const sso =
-    "This integration uses your single sign-on. Sign out of Onyx and sign in again with SSO to use it.";
+    "This integration uses your single sign-on. Sign out of Fora and sign in again with SSO to use it.";
   const serverReason =
-    "Sign in to Onyx with single sign-on to use this integration.";
+    "Sign in to Fora with single sign-on to use this integration.";
   mockFetch({
     "/api/integrations": [
       makeMemberIntegration({
@@ -638,7 +638,7 @@ test.each([
   );
 });
 
-test("Add holds MCP server and Custom API; the catalog is From Onyx", async () => {
+test("Add holds MCP server and Custom API; the catalog is From Fora", async () => {
   mockCreateOnly = true;
   mockFetch({
     "/api/integrations": integrations,
@@ -1064,9 +1064,9 @@ test.each([
       "Salesforce"
     ),
   ],
-  // Onyx's own client is there, so only the missing permission refuses it.
+  // Fora's own client is there, so only the missing permission refuses it.
   [
-    "Cannot set up when Onyx has its own OAuth app",
+    "Cannot set up when Fora has its own OAuth app",
     true,
     messages.admin.integrations.catalog.cannotSetUp,
   ],
@@ -1145,7 +1145,7 @@ test.each([
     },
   ],
   ["is still loading", () => new Promise<never>(() => {})],
-])("a catalog that %s leaves out only From Onyx", async (_, catalogRoute) => {
+])("a catalog that %s leaves out only From Fora", async (_, catalogRoute) => {
   mockGlobalHolder = true;
   mockFetch({
     "/api/integrations": integrations,

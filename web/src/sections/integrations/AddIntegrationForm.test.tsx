@@ -156,7 +156,7 @@ async function continueWithName(
     await user.click(next);
 }
 
-/** The name shows after a check passes, filled in from what Onyx found. A
+/** The name shows after a check passes, filled in from what Fora found. A
  * check that stops at the URL leaves it hidden, or locked, and alone. */
 async function rename(
   user: ReturnType<typeof setupUser>,
@@ -246,7 +246,7 @@ function methodField(): HTMLElement {
   return screen.getByRole("combobox", { name: METHOD });
 }
 
-/** Picks the sign-in method, then whose account Onyx uses when asked. */
+/** Picks the sign-in method, then whose account Fora uses when asked. */
 async function chooseSignIn(
   user: ReturnType<typeof setupUser>,
   method: string,
@@ -573,7 +573,7 @@ describe("MCP server", () => {
     );
   });
 
-  test("names the server from the resource name when Onyx cannot tell its sign-in", async () => {
+  test("names the server from the resource name when Fora cannot tell its sign-in", async () => {
     mockProbe.mockResolvedValue({
       kind: "auth_unknown",
       transport: null,
@@ -652,7 +652,7 @@ describe("MCP server", () => {
     ).toHaveValue("Register automatically");
   });
 
-  test("a group-scoped manager cannot pick Onyx login", async () => {
+  test("a group-scoped manager cannot pick Fora login", async () => {
     mockGlobalHolder = false;
     mockProbe.mockResolvedValue(OAUTH_PROBE);
     const { user } = open({ kind: "mcp_server" });
@@ -684,7 +684,7 @@ describe("MCP server", () => {
     );
     await findRecommended();
 
-    // Client credentials are one sign-in by Onyx for everyone.
+    // Client credentials are one sign-in by Fora for everyone.
     await chooseSignIn(user, "OAuth", "Machine to Machine");
 
     expect(
@@ -1794,7 +1794,7 @@ describe("Custom API", () => {
     ).toBeInTheDocument();
   });
 
-  test("a spec that Onyx cannot add shows its error at the URL", async () => {
+  test("a spec that Fora cannot add shows its error at the URL", async () => {
     const fetchMock = mockFetch({
       "POST /api/integrations/openapi": () =>
         new Response(
@@ -1905,8 +1905,8 @@ describe("Custom API", () => {
     );
   });
 
-  test("a URL that Onyx cannot reach stays on the URL, with endpoints by hand second", async () => {
-    const detail = "Onyx could not connect to the spec URL.";
+  test("a URL that Fora cannot reach stays on the URL, with endpoints by hand second", async () => {
+    const detail = "Fora could not connect to the spec URL.";
     const fetchMock = mockFetch({
       "POST /api/integrations/openapi": () =>
         new Response(JSON.stringify({ error_code: "BAD_GATEWAY", detail }), {
@@ -2099,7 +2099,7 @@ describe("Custom API", () => {
       "https://billing.example.com/graphql"
     );
 
-    // The spec GET reached the URL, so Onyx does not say it cannot reach it.
+    // The spec GET reached the URL, so Fora does not say it cannot reach it.
     expect(await screen.findByText(add.detected.rest)).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
@@ -2113,12 +2113,12 @@ describe("Custom API", () => {
       endpoints: lines,
       operation_keys: keys,
       skipped: [],
-      title: "Onyx Cloud",
+      title: "Fora Cloud",
     };
   }
 
   test("a spec prefills the name, sign-in and description, and a large one shows the picker", async () => {
-    // A path with a space shows that the key comes from Onyx, not the line.
+    // A path with a space shows that the key comes from Fora, not the line.
     const keys = Array.from({ length: 31 }, (_, i) =>
       i % 2 ? `POST /items/${i}` : `GET /items/${i} all`
     );
@@ -2128,7 +2128,7 @@ describe("Custom API", () => {
     const fetchMock = mockFetch({
       "POST /api/integrations/openapi": {
         ...largeSpec(keys, lines),
-        description: "The Onyx API.",
+        description: "The Fora API.",
         detected_sign_in: {
           auth_method: "api_key",
           header_template: { "X-Key": "{api_key}" },
@@ -2145,7 +2145,7 @@ describe("Custom API", () => {
 
     expect(
       await screen.findByRole("textbox", { name: add.name.title })
-    ).toHaveValue("Onyx Cloud");
+    ).toHaveValue("Fora Cloud");
     expect(methodField()).toHaveValue("API key");
     expect(screen.getByRole("tab", { name: "Organization" })).toHaveAttribute(
       "aria-selected",
@@ -2173,8 +2173,8 @@ describe("Custom API", () => {
       expect(
         requestBody(fetchMock, "POST", "/api/admin/integrations")
       ).toMatchObject({
-        name: "Onyx Cloud",
-        description: "The Onyx API.",
+        name: "Fora Cloud",
+        description: "The Fora API.",
         header_template: { "X-Key": "{api_key}" },
         config: {
           operations: keys.filter((key) => key.startsWith("GET ")),
@@ -2514,7 +2514,7 @@ extend type Query { closedTickets: [Ticket!]! }`;
     );
   });
 
-  test("a base URL that Onyx guessed is flagged until it is edited", async () => {
+  test("a base URL that Fora guessed is flagged until it is edited", async () => {
     mockFetch({
       "POST /api/integrations/openapi": {
         shape: "openapi",
@@ -2641,9 +2641,9 @@ extend type Query { closedTickets: [Ticket!]! }`;
     expect(screen.getByText(add.detected.restNotFound)).toBeInTheDocument();
   });
 
-  test("a URL that Onyx's network rules block keeps the reason after endpoints by hand", async () => {
+  test("a URL that Fora's network rules block keeps the reason after endpoints by hand", async () => {
     const detail =
-      "Onyx cannot fetch the spec: Access to hostname 'billing.internal' is not allowed.";
+      "Fora cannot fetch the spec: Access to hostname 'billing.internal' is not allowed.";
     mockFetch({
       "POST /api/integrations/openapi": () =>
         new Response(
@@ -3077,7 +3077,7 @@ extend type Query { closedTickets: [Ticket!]! }`;
     });
   });
 
-  test("a GraphQL API that refuses the key while Onyx loads its schema shows the error under the key field", async () => {
+  test("a GraphQL API that refuses the key while Fora loads its schema shows the error under the key field", async () => {
     const refusal = "The endpoint refused the key. Check the key.";
     let introspections = 0;
     const fetchMock = mockFetch({
@@ -3269,7 +3269,7 @@ describe("Review screen", () => {
     ["mcp_server", "https://docs.example.com/mcp", true, "Docs Server"],
     ["api", "https://api.billing.example.com", false, "billing.example.com"],
   ] as const)(
-    "names a %s from what Onyx found",
+    "names a %s from what Fora found",
     async (kind, url, spec, name) => {
       await review(kind, url, spec);
       expect(
@@ -3773,7 +3773,7 @@ describe("MCP sign-in from the probe", () => {
       },
       "none",
     ],
-    ["OAuth that Onyx found", makeProbe({}), "oauth"],
+    ["OAuth that Fora found", makeProbe({}), "oauth"],
     [
       "OAuth whose sign-in server does not answer",
       makeProbe({

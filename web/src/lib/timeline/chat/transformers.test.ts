@@ -1,5 +1,5 @@
 import type { CustomToolErrorInfo } from "@onyx-ai/shared/api";
-import type { OnyxDocument } from "@/lib/search/types";
+import type { ForaDocument } from "@/lib/search/types";
 import {
   expandCodeModeSteps,
   groupStepsByTurn,
@@ -450,7 +450,7 @@ describe("toChatTimelineEntry status", () => {
         placement: at(0),
         obj: {
           type: PacketType.FETCH_TOOL_DOCUMENTS,
-          documents: [{ document_id: "a" } as OnyxDocument],
+          documents: [{ document_id: "a" } as ForaDocument],
           urls: ["https://a.test"],
         },
       });

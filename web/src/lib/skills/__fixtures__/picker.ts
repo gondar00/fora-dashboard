@@ -94,7 +94,7 @@ export function customFixture(over: Partial<CustomSkill> = {}): CustomSkill {
 /** The marketplace of every built-in. */
 export const ONYX_MARKETPLACE: SkillMarketplace = {
   id: "onyx",
-  name: "Onyx",
+  name: "Fora",
   kind: "onyx",
   repository: null,
   personal: false,

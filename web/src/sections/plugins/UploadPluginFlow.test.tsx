@@ -44,7 +44,7 @@ jest.mock("@/sections/plugins/UploadPluginForm", () => ({
 
 afterEach(() => jest.restoreAllMocks());
 
-test("a saved plugin says that Onyx added it", async () => {
+test("a saved plugin says that Fora added it", async () => {
   const warning = jest.spyOn(toast, "warning");
   const success = jest.spyOn(toast, "success");
   render(<UploadPluginFlow onClose={jest.fn()} page={{ trail: [] }} />);

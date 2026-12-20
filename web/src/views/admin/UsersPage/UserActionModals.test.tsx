@@ -37,7 +37,7 @@ jest.mock("@opal/navigation", () => ({
 }));
 
 jest.mock("@/lib/settings/hooks", () => ({
-  useSettings: () => ({ appName: "Onyx" }),
+  useSettings: () => ({ appName: "Fora" }),
 }));
 
 const mockDeleteUser = deleteUser as jest.MockedFunction<typeof deleteUser>;

@@ -3807,7 +3807,7 @@ class ChatSession(Base):
         ForeignKey("persona.id"), nullable=True
     )
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
-    # This chat created by OnyxBot
+    # This chat created by ForaBot
     onyxbot_flow: Mapped[bool] = mapped_column(Boolean, default=False)
     # Pinned at creation, so a later setting change cannot alter a live
     # session. NULL is an ordinary chat and records normally. Of the incognito

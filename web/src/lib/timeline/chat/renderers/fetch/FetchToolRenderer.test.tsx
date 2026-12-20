@@ -4,7 +4,7 @@ import {
   type FetchToolPacket,
   PacketType,
 } from "@/app/app/services/streamingModels";
-import type { OnyxDocument } from "@/lib/search/types";
+import type { ForaDocument } from "@/lib/search/types";
 import { RenderType } from "@/lib/timeline/chat/message/messageComponents/types";
 import { FetchToolRenderer } from "@/lib/timeline/chat/renderers/fetch/FetchToolRenderer";
 
@@ -20,7 +20,7 @@ function packets(opened: string[]): FetchToolPacket[] {
         placement,
         obj: {
           type: PacketType.FETCH_TOOL_DOCUMENTS,
-          documents: [{ document_id: url, link: url } as OnyxDocument],
+          documents: [{ document_id: url, link: url } as ForaDocument],
           urls: [url],
         },
       })

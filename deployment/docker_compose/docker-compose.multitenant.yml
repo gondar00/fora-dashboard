@@ -1,7 +1,7 @@
 # =============================================================================
 # MULTI-TENANT DEVELOPMENT OVERLAY
 # =============================================================================
-# Runs api_server and background in multi-tenant (Onyx Cloud) mode. Stack it on
+# 0) mode. Stack it on
 # docker-compose.yml and docker-compose.dev.yml:
 #
 #   docker compose -f docker-compose.yml -f docker-compose.dev.yml \
@@ -25,7 +25,7 @@ services:
   api_server:
     command: >
       /bin/sh -c "alembic -n schema_private upgrade head &&
-      echo \"Starting Onyx Api Server\" &&
+      echo \"Starting Fora Api Server\" &&
       uvicorn onyx.main:app --host 0.0.0.0 --port 8080"
     environment:
       - MULTI_TENANT=true

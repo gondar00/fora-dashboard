@@ -641,7 +641,7 @@ export const skills: SkillEditableDetail[] = library.map(
                         block_on_failure: false,
                         supported: false,
                         unsupported_reason:
-                          "Onyx does not run notification hooks.",
+                          "Fora does not run notification hooks.",
                       },
                     ]
                   : [],

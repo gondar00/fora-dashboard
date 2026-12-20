@@ -4,16 +4,16 @@ export const HOST_URL = process.env.WEB_DOMAIN || "http://localhost:3000";
 
 export const INTERNAL_URL = process.env.INTERNAL_URL || "http://localhost:8080";
 
-export const DOCS_BASE_URL = "https://docs.onyx.app";
+export const DOCS_BASE_URL = "https://docs.fora.run";
 export const DOCS_ADMINS_PATH = `${DOCS_BASE_URL}/admins`;
 export const DOCS_SELF_HOST_URL = `${DOCS_BASE_URL}/deployment/getting_started/quickstart`;
 export const DOCS_EDITIONS_URL = `${DOCS_BASE_URL}/deployment/enterprise_edition`;
 
-export const CONTACT_SALES_URL = "https://www.onyx.app/contact-sales";
+export const CONTACT_SALES_URL = "https://www.fora.run/contact-sales";
 
 // Placeholder: the playground terms page does not exist yet.
 export const PLAYGROUND_TERMS_URL =
-  "https://www.onyx.app/legal/playground-terms";
+  "https://www.fora.run/legal/playground-terms";
 
 export const MCP_INTERNAL_URL =
   process.env.MCP_INTERNAL_URL || "http://127.0.0.1:8090";

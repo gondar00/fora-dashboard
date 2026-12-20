@@ -92,7 +92,7 @@ jest.mock("@/lib/navigation/hooks", () => ({
   }),
 }));
 jest.mock("@/lib/settings/hooks", () => ({
-  useSettings: () => ({ appName: "Onyx" }),
+  useSettings: () => ({ appName: "Fora" }),
 }));
 jest.mock("@/lib/projects/providers", () => ({
   useProjectsContext: () => ({

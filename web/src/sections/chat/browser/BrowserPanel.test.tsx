@@ -180,7 +180,7 @@ test("shows the chat's tabs and hands control over", async () => {
     socket().receive({ type: "control", controller: "you", waiting: true })
   );
   expect(
-    screen.getByText("Taking control after Onyx's current action ends…")
+    screen.getByText("Taking control after Fora's current action ends…")
   ).toBeInTheDocument();
   expect(screen.queryByText("You control this tab")).not.toBeInTheDocument();
 

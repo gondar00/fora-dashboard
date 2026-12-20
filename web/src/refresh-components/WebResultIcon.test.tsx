@@ -1,6 +1,6 @@
 import { fireEvent, render } from "@tests/setup/test-utils";
 import { ValidSources } from "@/lib/connectors/types/source";
-import type { OnyxDocument } from "@/lib/search/types";
+import type { ForaDocument } from "@/lib/search/types";
 import {
   documentIcon,
   WebResultIcon,
@@ -34,7 +34,7 @@ test("a favicon that fails to load gives way to the globe for its host only", ()
   expect(faviconOf(view.container)).not.toBeNull();
 });
 
-test("only onyx.app and its subdomains get the Onyx logo", () => {
+test("only onyx.app and its subdomains get the Fora logo", () => {
   expect(
     faviconOf(render(<WebResultIcon url="https://docs.onyx.app/a" />).container)
   ).toBeNull();
@@ -46,7 +46,7 @@ test("only onyx.app and its subdomains get the Onyx logo", () => {
 });
 
 test("a web result's row icon takes the row's icon class", () => {
-  const page: OnyxDocument = {
+  const page: ForaDocument = {
     document_id: "web-1",
     semantic_identifier: "Example",
     link: "https://example.net/page",

@@ -65,7 +65,7 @@ test("a restricted page shows the notice and disables its controls", async () =>
   expect(screen.getByText("Playground Limit")).toBeInTheDocument();
   expect(
     screen.getByText(
-      "This is an Enterprise feature. It is not available on the playground. Your own Onyx has it."
+      "This is an Enterprise feature. It is not available on the playground. Your own Fora has it."
     )
   ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Add provider" })).toBeDisabled();
@@ -87,7 +87,7 @@ test("a member reads the way to their admin and gets no button", () => {
   );
 
   expect(
-    screen.getByText(/Your own Onyx has it\. Contact your admin\.$/)
+    screen.getByText(/Your own Fora has it\. Contact your admin\.$/)
   ).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "Talk to sales" })).toBeNull();
 });
@@ -175,7 +175,7 @@ test("a page without a feature key renders as it is on the playground", () => {
   expect(screen.getByRole("button", { name: "Add provider" })).toBeEnabled();
 });
 
-test("Spending Limits says Onyx sets the playground's limits", () => {
+test("Spending Limits says Fora sets the playground's limits", () => {
   stubRestrictions([PlaygroundRestrictedFeature.SPENDING_LIMITS]);
   render(
     <PlaygroundRestrictedPage
@@ -186,7 +186,7 @@ test("Spending Limits says Onyx sets the playground's limits", () => {
   );
 
   expect(
-    screen.getByText(/Onyx sets the playground's limits/)
+    screen.getByText(/Fora sets the playground's limits/)
   ).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Add provider" })).toBeDisabled();
 });

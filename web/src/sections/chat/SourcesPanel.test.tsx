@@ -5,13 +5,13 @@ import { useChatSessionStore } from "@/app/app/stores/useChatSessionStore";
 import type { Message } from "@/app/app/types";
 import { ChatFileType } from "@/app/app/types";
 import { ValidSources } from "@/lib/connectors/types/source";
-import type { OnyxDocument } from "@/lib/search/types";
+import type { ForaDocument } from "@/lib/search/types";
 import { SourcesPanel } from "@/sections/chat/SourcesPanel";
 import { timeAgo } from "@opal/time";
 
 const SESSION_ID = "session-1";
 
-function sourceDocument(id: string, title: string): OnyxDocument {
+function sourceDocument(id: string, title: string): ForaDocument {
   return {
     document_id: id,
     semantic_identifier: title,

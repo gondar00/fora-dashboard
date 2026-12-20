@@ -262,7 +262,7 @@ test("the disabled recursive crawl says why on hover", async () => {
   expect(
     (
       await screen.findAllByText(
-        "Not available on the playground. Your own Onyx has it."
+        "Not available on the playground. Your own Fora has it."
       )
     )[0]
   ).toBeInTheDocument();
@@ -330,7 +330,7 @@ describe("the S3 endpoint fields above the account section", () => {
     expect(screen.getByText("Virtual-Hosted Style")).toBeInTheDocument();
   });
 
-  test("Onyx Cloud hides the endpoint URL and keeps the region", () => {
+  test("Fora Cloud hides the endpoint URL and keeps the region", () => {
     mockDeployment.cloud = true;
     renderS3BoundFields();
 

@@ -214,7 +214,7 @@ test("an uploaded plugin lists its needs and Add opens the turn-on dialog with t
   const git = within(dialog).getByRole("row", { name: /^git / });
   expect(within(git).getByText("Not available")).toBeInTheDocument();
   expect(
-    within(git).getByText("Onyx cannot use this server.")
+    within(git).getByText("Fora cannot use this server.")
   ).toBeInTheDocument();
 });
 

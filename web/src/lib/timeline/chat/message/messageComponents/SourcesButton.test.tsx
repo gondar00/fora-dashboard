@@ -1,10 +1,10 @@
 import { act, render, screen } from "@tests/setup/test-utils";
 import { useChatSessionStore } from "@/app/app/stores/useChatSessionStore";
 import { ValidSources } from "@/lib/connectors/types/source";
-import type { OnyxDocument } from "@/lib/search/types";
+import type { ForaDocument } from "@/lib/search/types";
 import SourcesButton from "@/lib/timeline/chat/message/messageComponents/SourcesButton";
 
-const CITED: OnyxDocument = {
+const CITED: ForaDocument = {
   document_id: "doc-1",
   semantic_identifier: "Pricing decision",
   link: "",

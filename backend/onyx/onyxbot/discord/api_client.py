@@ -1,4 +1,4 @@
-"""Async HTTP client for communicating with Onyx API pods."""
+"""Async HTTP client for communicating with Fora API pods."""
 
 import aiohttp
 

@@ -13,7 +13,7 @@ import {
 } from "@/app/app/types";
 import type { Agent } from "@/lib/agents/types";
 import { ValidSources } from "@/lib/connectors/types/source";
-import type { OnyxDocument } from "@/lib/search/types";
+import type { ForaDocument } from "@/lib/search/types";
 import { fetchChatFile } from "@/lib/chat/svc";
 import { resumeStream } from "@/app/app/services/lib";
 import SharedAppPage from "@/views/SharedAppPage";
@@ -156,7 +156,7 @@ function sharedChat(
 // A chat whose answer cites a chat file without a link
 function citedChat(): BackendChatSession {
   // A citation's ID carries the chat file after its source prefix
-  const cited: OnyxDocument = {
+  const cited: ForaDocument = {
     document_id: "FILE_CONNECTOR__file-doc",
     semantic_identifier: "notes.md",
     link: "",
@@ -552,7 +552,7 @@ test("a shared chat follows its owner's running answer, then shows the saved ans
       obj: {
         type: PacketType.MESSAGE_START,
         id: "answer",
-        content: "Hello, my name is Onyx.",
+        content: "Hello, my name is Fora.",
         final_documents: null,
       },
     };
@@ -566,7 +566,7 @@ test("a shared chat follows its owner's running answer, then shows the saved ans
   });
   const saved: BackendChatSession = {
     ...chat,
-    packets: [answer("Hello, my name is Onyx. The answer is saved.")],
+    packets: [answer("Hello, my name is Fora. The answer is saved.")],
     is_processing: false,
     current_stream: null,
   };
@@ -576,7 +576,7 @@ test("a shared chat follows its owner's running answer, then shows the saved ans
 
   renderSharedChat(running);
 
-  expect(await screen.findByText("Hello, my name is Onyx.")).toBeVisible();
+  expect(await screen.findByText("Hello, my name is Fora.")).toBeVisible();
   expect(resumeStream).toHaveBeenCalledWith(
     "shared",
     7,
@@ -588,7 +588,7 @@ test("a shared chat follows its owner's running answer, then shows the saved ans
 
   await act(async () => endStream());
   expect(
-    await screen.findByText("Hello, my name is Onyx. The answer is saved.")
+    await screen.findByText("Hello, my name is Fora. The answer is saved.")
   ).toBeVisible();
   expect(fetchPage).toHaveBeenCalledWith(
     expect.stringMatching(

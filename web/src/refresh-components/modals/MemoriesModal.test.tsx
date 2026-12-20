@@ -21,7 +21,7 @@ jest.mock("@/providers/UserProvider", () => ({
 }));
 
 const mockSettings = jest.fn(() => ({
-  appName: "Onyx",
+  appName: "Fora",
   memory_enabled: true as boolean | undefined,
 }));
 
@@ -143,10 +143,10 @@ test("A file asked for while the refresh fails is not called missing", async () 
 });
 
 test("The edit input is hidden while an admin has memory off", async () => {
-  mockSettings.mockReturnValue({ appName: "Onyx", memory_enabled: false });
+  mockSettings.mockReturnValue({ appName: "Fora", memory_enabled: false });
   await renderModal(true);
   expect(screen.queryByRole("textbox", EDIT_INPUT)).not.toBeInTheDocument();
-  mockSettings.mockReturnValue({ appName: "Onyx", memory_enabled: true });
+  mockSettings.mockReturnValue({ appName: "Fora", memory_enabled: true });
 });
 
 test("A link to a deleted file shows it as missing, not another file", async () => {

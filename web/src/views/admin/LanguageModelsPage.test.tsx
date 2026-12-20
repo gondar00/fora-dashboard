@@ -20,7 +20,7 @@ jest.mock("@/lib/adminNavLabels", () => ({
 
 jest.mock("@/lib/settings/hooks", () => ({
   useSettings: () => ({
-    appName: "Onyx",
+    appName: "Fora",
     hide_provider_grouping: false,
     model_routing_enabled: false,
   }),

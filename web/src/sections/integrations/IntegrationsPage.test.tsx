@@ -627,8 +627,8 @@ async function pickOwnClient(user: ReturnType<typeof setupUser>) {
 }
 
 test.each([
-  ["without Onyx's client, asks for the organization's client", false],
-  ["with Onyx's client, offers the own OAuth app as a client", true],
+  ["without Fora's client, asks for the organization's client", false],
+  ["with Fora's client, offers the own OAuth app as a client", true],
 ])("a catalog entry that needs a client %s", async (_name, onyxClient) => {
   window.history.replaceState(
     null,
@@ -880,7 +880,7 @@ test("a setup with its own client ends with an Advanced section after Access", a
   const access = await screen.findByRole("combobox", {
     name: "Access of Google Workspace",
   });
-  // Onyx's own client has nothing to set under Advanced.
+  // Fora's own client has nothing to set under Advanced.
   expect(
     screen.queryByRole("region", { name: copy.add.advanced })
   ).not.toBeInTheDocument();
@@ -975,10 +975,10 @@ test("an entry with one app has no Apps card", async () => {
 });
 
 test.each([
-  ["Onyx's own client", false, "onyx"],
+  ["Fora's own client", false, "onyx"],
   ["the own OAuth app", true, "discovery"],
 ])(
-  "a catalog entry with Onyx's client sets up on %s",
+  "a catalog entry with Fora's client sets up on %s",
   async (_name, ownClient, providerMode) => {
     window.history.replaceState(
       null,

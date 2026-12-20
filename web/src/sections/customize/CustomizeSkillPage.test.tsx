@@ -455,7 +455,7 @@ test("a built-in skill opens read-only, with its SKILL.md on Contents", async ()
   expect(
     screen.getByRole("heading", { name: messages.customize.builtinNames.pptx })
   ).toBeVisible();
-  // The Source fact uses the catalog's name for Onyx's skills.
+  // The Source fact uses the catalog's name for Fora's skills.
   expect(
     screen.getByText(messages.customize.catalog.placement.source.onyx)
   ).toBeVisible();

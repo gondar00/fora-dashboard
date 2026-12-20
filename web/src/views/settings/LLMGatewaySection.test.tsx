@@ -43,7 +43,7 @@ describe("LLMGatewaySection", () => {
     mockUseTierAtLeast.mockReturnValue(true);
     mockUseSettings.mockReturnValue({
       isLoading: false,
-      appName: "Onyx",
+      appName: "Fora",
     } as ReturnType<typeof useSettings>);
     mockUseLanguageModels.mockReturnValue({
       llmProviders: [
@@ -97,7 +97,7 @@ describe("LLMGatewaySection", () => {
   it("shows the disabled notice when an admin turned the gateway off", () => {
     mockUseSettings.mockReturnValue({
       isLoading: false,
-      appName: "Onyx",
+      appName: "Fora",
       llm_gateway_enabled: false,
     } as ReturnType<typeof useSettings>);
 
@@ -110,7 +110,7 @@ describe("LLMGatewaySection", () => {
   function stubPlayground(settings: Record<string, unknown> = {}) {
     mockUseSettings.mockReturnValue({
       isLoading: false,
-      appName: "Onyx",
+      appName: "Fora",
       llm_gateway_enabled: false,
       playground_restrictions: [PlaygroundRestrictedFeature.LLM_GATEWAY],
       ...settings,

@@ -11,12 +11,12 @@
 # =============================================================================
 # ONYX DOCKER COMPOSE
 # =============================================================================
-# This is the default configuration for Onyx. This file is fairly configurable,
+# This is the default configuration for Fora. This file is fairly configurable,
 # also see env.template for possible settings.
 #
 # PRODUCTION DEPLOYMENT CHECKLIST:
 # To convert this setup to a production deployment following best practices,
-# follow the checklist below. Note that there are other ways to secure the Onyx
+# follow the checklist below. Note that there are other ways to secure the Fora
 # deployment so these are not strictly necessary for all teams.
 #
 # 1. SECURITY HARDENING:
@@ -60,7 +60,7 @@ services:
       target: runtime
     command: >
       /bin/sh -c "alembic upgrade head &&
-      echo \"Starting Onyx Api Server\" &&
+      echo \"Starting Fora Api Server\" &&
       uvicorn onyx.main:app --host 0.0.0.0 --port 8080"
     #!for default
     # Check env.template and copy to .env for env vars

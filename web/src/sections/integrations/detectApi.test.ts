@@ -80,7 +80,7 @@ test("a GraphQL endpoint that answers an error is GraphQL with the error", async
   });
 });
 
-test("a URL that Onyx cannot reach is a REST base URL marked unreachable", async () => {
+test("a URL that Fora cannot reach is a REST base URL marked unreachable", async () => {
   mockImport.mockRejectedValue(new FetchError("Refused", 502, null));
   expect(await detectApi("https://api.example.com/v1", null)).toEqual({
     shape: "rest",
@@ -90,22 +90,22 @@ test("a URL that Onyx cannot reach is a REST base URL marked unreachable", async
   expect(mockIntrospect).not.toHaveBeenCalled();
 });
 
-test("a URL that Onyx's network rules block is marked blocked", async () => {
+test("a URL that Fora's network rules block is marked blocked", async () => {
   mockImport.mockRejectedValue(
-    new FetchError("Onyx cannot fetch the spec: Not allowed.", 502, {
+    new FetchError("Fora cannot fetch the spec: Not allowed.", 502, {
       blocked: true,
     })
   );
   expect(await detectApi("http://169.254.169.254/latest", null)).toMatchObject({
     warning: {
       reason: "unreachable",
-      detail: "Onyx cannot fetch the spec: Not allowed.",
+      detail: "Fora cannot fetch the spec: Not allowed.",
       blocked: true,
     },
   });
 });
 
-test("a spec file URL that Onyx cannot check gives no base URL", async () => {
+test("a spec file URL that Fora cannot check gives no base URL", async () => {
   mockImport.mockRejectedValue(new FetchError("Too large", 413, null));
   expect(
     await detectApi("https://api.example.com/openapi.yaml", null)

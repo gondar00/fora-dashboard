@@ -31,7 +31,7 @@ async def handle_dm(message: discord.Message) -> None:
     dm_response = (
         "**I can't respond to DMs** :sweat:\n\n"
         f"Please chat with me in a server channel, or join the official "
-        f"[Onyx Discord]({ONYX_DISCORD_URL}) for help!"
+        f"[Fora Discord]({ONYX_DISCORD_URL}) for help!"
     )
     await message.channel.send(dm_response)
 
@@ -118,8 +118,8 @@ async def handle_registration_command(
         logger.info("Registration successful: %s", guild_name)
         await message.reply(
             ":white_check_mark: **Successfully registered!**\n\n"
-            "This server is now connected to Onyx. "
-            "I'll respond to messages based on your server and channel settings set in Onyx."
+            "This server is now connected to Fora. "
+            "I'll respond to messages based on your server and channel settings set in Fora."
         )
     except RegistrationError as e:
         logger.debug("Registration failed: %s, error=%s", guild_name, e)
@@ -165,7 +165,7 @@ async def _register_guild(
             "Guild %s is already registered to tenant %s", guild_id, existing_tenant
         )
         raise RegistrationError(
-            "This server is already registered.\n\nOnyxBot can only connect one Discord server to one Onyx workspace."
+            "This server is already registered.\n\nForaBot can only connect one Discord server to one Fora workspace."
         )
 
     context_token = CURRENT_TENANT_ID_CONTEXTVAR.set(tenant_id)
@@ -183,14 +183,14 @@ async def _register_guild(
                     raise RegistrationError(
                         "Registration key not found.\n\n"
                         "The key may have expired or been deleted. "
-                        "Please generate a new one from the Onyx admin panel."
+                        "Please generate a new one from the Fora admin panel."
                     )
 
                 if config.guild_id is not None:
                     raise RegistrationError(
                         "This registration key has already been used.\n\n"
                         "Each key can only be used once. "
-                        "Please generate a new key from the Onyx admin panel."
+                        "Please generate a new key from the Fora admin panel."
                     )
 
                 config.guild_id = guild_id
@@ -285,7 +285,7 @@ async def handle_sync_channels_command(
             with get_session_with_tenant(tenant_id=tenant_id) as db:
                 if not message.guild:
                     raise SyncChannelsError(
-                        "Server not found. This shouldn't happen. Please contact Onyx support."
+                        "Server not found. This shouldn't happen. Please contact Fora support."
                     )
                 config = get_guild_config_by_discord_id(db, message.guild.id)
                 return config.id if config else None
@@ -294,7 +294,7 @@ async def handle_sync_channels_command(
 
         if not guild_config_id:
             raise SyncChannelsError(
-                "Server config not found. This shouldn't happen. Please contact Onyx support."
+                "Server config not found. This shouldn't happen. Please contact Fora support."
             )
 
         added, removed, updated = await sync_guild_channels(
@@ -312,7 +312,7 @@ async def handle_sync_channels_command(
             f"* **{added}** new channel(s) added\n"
             f"* **{removed}** deleted channel(s) removed\n"
             f"* **{updated}** channel name(s) updated\n\n"
-            "New channels are disabled by default. Enable them in the Onyx admin panel."
+            "New channels are disabled by default. Enable them in the Fora admin panel."
         )
     except SyncChannelsError as e:
         logger.debug("Sync-channels failed: %s, error=%s", guild_name, e)

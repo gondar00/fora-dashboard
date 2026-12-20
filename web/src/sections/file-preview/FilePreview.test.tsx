@@ -445,7 +445,7 @@ describe("text formats", () => {
       .mocked(fetchChatFile)
       .mockResolvedValue(
         fileResponse(
-          "# Q3\n\nSee [Onyx](https://onyx.app).\n\n<script>alert(1)</script>\n",
+          "# Q3\n\nSee [Fora](https://onyx.app).\n\n<script>alert(1)</script>\n",
           "text/markdown",
           "notes.md"
         )
@@ -455,7 +455,7 @@ describe("text formats", () => {
     expect(
       await screen.findByRole("heading", { name: "Q3" })
     ).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Onyx" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Fora" })).toHaveAttribute(
       "target",
       "_blank"
     );

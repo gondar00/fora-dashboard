@@ -31,7 +31,7 @@ function skill(over: Parameters<typeof customFixture>[0]) {
 }
 
 describe("skills and plugins", () => {
-  test("a built-in is in Your skills, always on, from Onyx, with no Remove", () => {
+  test("a built-in is in Your skills, always on, from Fora, with no Remove", () => {
     expect(placeItem({ kind: "skill", skill: builtinFixture() })).toEqual({
       section: "yours",
       active: true,
@@ -168,7 +168,7 @@ describe("skills and plugins", () => {
     else expect(placed).toMatchObject(expected);
   });
 
-  test("the sections come in order: yours, the organization, the marketplaces, Onyx", () => {
+  test("the sections come in order: yours, the organization, the marketplaces, Fora", () => {
     expect(PLACEMENT_SECTIONS).toEqual([
       "yours",
       "organization",
@@ -323,13 +323,13 @@ describe("integrations", () => {
       },
     ],
     [
-      "a personal integration connected from Onyx's catalog is Onyx's, Personal",
+      "a personal integration connected from Fora's catalog is Fora's, Personal",
       { state: "connected", reason: null },
       { ...PERSONAL, catalog_key: "linear", server_url: null },
       { source: { kind: "onyx" }, notes: [{ kind: "personal" }] },
     ],
     [
-      "a personal integration from Onyx's catalog never signed in is Personal, Not signed in",
+      "a personal integration from Fora's catalog never signed in is Personal, Not signed in",
       {},
       { ...PERSONAL, catalog_key: "linear" },
       {

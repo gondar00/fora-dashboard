@@ -11,7 +11,7 @@ function hook(supported: boolean): PluginHook {
     arguments: null,
     timeout_seconds: null,
     block_on_failure: false,
-    unsupported_reason: supported ? null : "Onyx does not run it.",
+    unsupported_reason: supported ? null : "Fora does not run it.",
     supported,
   };
 }

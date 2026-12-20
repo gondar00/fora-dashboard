@@ -4,7 +4,7 @@
 import morphdom from "morphdom";
 import { WIDGET_BRIDGE_SCRIPT } from "@/lib/widgets/bridge";
 
-interface OnyxApi {
+interface ForaApi {
   theme: { mode: string; variables: Record<string, string> };
   onThemeChange(callback: (theme: unknown) => void): void;
   applyChartTheme(Chart: unknown): void;
@@ -24,7 +24,7 @@ const VARIABLES = {
 
 // In a test window, the frame's parent is the window itself.
 const posted = jest.fn();
-const onyx = () => (window as unknown as { onyx: OnyxApi }).onyx;
+const onyx = () => (window as unknown as { onyx: ForaApi }).onyx;
 
 function fromParent(data: unknown) {
   window.dispatchEvent(new MessageEvent("message", { data, source: window }));
@@ -368,7 +368,7 @@ function fakeChart() {
   return { Chart, plugins, update };
 }
 
-test("applies the Onyx chart theme as CSS colours and colours datasets without colours", () => {
+test("applies the Fora chart theme as CSS colours and colours datasets without colours", () => {
   const { Chart, plugins, update } = fakeChart();
   onyx().applyChartTheme(Chart);
   onyx().applyChartTheme(Chart);

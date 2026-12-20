@@ -6,7 +6,7 @@ test("rich answer copy keeps source links, code indentation, tables, images, emp
     "*emphasis* and `inline` [[1]](https://placeholder.invalid)",
     "![Chart](https://example.com/chart.png)",
     "```js\nif (ready) {\n  run();\n}\n```",
-    "| Name |\n| --- |\n| Onyx |",
+    "| Name |\n| --- |\n| Fora |",
     "$$x^2$$",
     "> [!WARNING]\n> Read first.",
     "[unsafe](javascript:alert(1))",
@@ -20,7 +20,7 @@ test("rich answer copy keeps source links, code indentation, tables, images, emp
     "if (ready) {\n  run();\n}\n"
   );
   expect(body.querySelectorAll("table")).toHaveLength(1);
-  expect(body.querySelector("table td")?.textContent).toBe("Onyx");
+  expect(body.querySelector("table td")?.textContent).toBe("Fora");
   expect(
     body.querySelector("a[href='https://example.com/source']")?.textContent
   ).toBe("Design notes");

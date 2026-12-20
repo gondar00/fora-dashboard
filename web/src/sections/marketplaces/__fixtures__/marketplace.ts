@@ -58,7 +58,7 @@ export function detailFixture(
         key: "npm-kit",
         path: null,
         status: "not_supported",
-        reason: "Not supported in Onyx",
+        reason: "Not supported in Fora",
         reason_code: null,
         unused_parts: [],
         plugin_id: null,

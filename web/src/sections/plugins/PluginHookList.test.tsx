@@ -28,7 +28,7 @@ function cells(): (string | null)[][] {
     );
 }
 
-test("each hook shows its event and tools, its command and whether Onyx runs it", () => {
+test("each hook shows its event and tools, its command and whether Fora runs it", () => {
   render(
     <PluginHookList
       hooks={[
@@ -38,7 +38,7 @@ test("each hook shows its event and tools, its command and whether Onyx runs it"
           type: "prompt",
           command: null,
           supported: false,
-          unsupported_reason: "Onyx does not run Notification hooks yet.",
+          unsupported_reason: "Fora does not run Notification hooks yet.",
         }),
       ]}
     />
@@ -48,7 +48,7 @@ test("each hook shows its event and tools, its command and whether Onyx runs it"
     ["PreToolUseBash", "./check.sh", "Runs"],
     [
       "NotificationAll tools",
-      "A prompt hookOnyx does not run Notification hooks yet.",
+      "A prompt hookFora does not run Notification hooks yet.",
       "Skipped",
     ],
   ]);

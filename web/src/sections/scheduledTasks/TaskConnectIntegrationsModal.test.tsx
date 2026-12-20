@@ -26,7 +26,7 @@ test("lists only the integrations that Connect can fix", async () => {
         auth_method: "onyx_login",
         status: {
           state: "not_connected",
-          reason: "Sign in to Onyx with single sign-on to use Wiki.",
+          reason: "Sign in to Fora with single sign-on to use Wiki.",
           uses_organization_connection: false,
         },
       }),

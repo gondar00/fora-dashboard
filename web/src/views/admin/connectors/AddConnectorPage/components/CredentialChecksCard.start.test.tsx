@@ -29,7 +29,7 @@ jest.mock("@/lib/settings/hooks", () => ({
   ...jest.requireActual<typeof import("@/lib/settings/hooks")>(
     "@/lib/settings/hooks"
   ),
-  useSettings: () => ({ appName: "Onyx" }),
+  useSettings: () => ({ appName: "Fora" }),
 }));
 
 function checksWith(status: ConnectorChecksStatus): UseConnectorChecksResult {

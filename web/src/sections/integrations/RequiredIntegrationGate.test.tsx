@@ -137,7 +137,7 @@ test("the app shows while no integration blocks", async () => {
   expect(screen.getByText(APP)).toBeInTheDocument();
 });
 
-test("a required Onyx login that only a new Onyx sign-in fixes does not block the app", async () => {
+test("a required Fora login that only a new Fora sign-in fixes does not block the app", async () => {
   const fetchMock = mockFetch({
     "/api/integrations": [
       {
@@ -145,7 +145,7 @@ test("a required Onyx login that only a new Onyx sign-in fixes does not block th
         auth_method: "onyx_login",
         status: {
           state: "needs_reconnect",
-          reason: "Sign in to Onyx again to use Reports API.",
+          reason: "Sign in to Fora again to use Reports API.",
         },
         access: { ...required.access, reason: "sign_in_expired" },
       },

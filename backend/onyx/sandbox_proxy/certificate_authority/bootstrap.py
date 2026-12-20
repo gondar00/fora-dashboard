@@ -16,8 +16,8 @@ from onyx.utils.logger import setup_logger
 
 _CA_KEY_SIZE_BITS = 4096
 _CA_VALIDITY_DAYS = 1825
-_CA_COMMON_NAME = "Onyx Sandbox Proxy CA"
-_CA_ORG_NAME = "Onyx"
+_CA_COMMON_NAME = "Fora Sandbox Proxy CA"
+_CA_ORG_NAME = "Fora"
 _DEFAULT_CA_PEM_PATH = "/var/run/sandbox-proxy/mitmproxy-confdir/mitmproxy-ca.pem"
 
 logger = setup_logger()

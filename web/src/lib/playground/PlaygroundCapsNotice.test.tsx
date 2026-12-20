@@ -34,7 +34,7 @@ describe("playground caps notice", () => {
     expect(screen.getByText("Playground Limits")).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Connectors: 2 of 5 connectors set up. Your own Onyx has no such limit."
+        "Connectors: 2 of 5 connectors set up. Your own Fora has no such limit."
       )
     ).toBeInTheDocument();
     await userEvent.click(
@@ -143,7 +143,7 @@ describe("playground caps notice", () => {
       screen.getAllByRole("button", { name: "Talk to sales" })
     ).toHaveLength(1);
     expect(
-      screen.getByText(/Your own Onyx has no such limits\.$/)
+      screen.getByText(/Your own Fora has no such limits\.$/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/connectors set up/)).not.toBeInTheDocument();
   });

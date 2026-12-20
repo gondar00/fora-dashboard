@@ -133,7 +133,7 @@ jest.mock("@/sections/input/MicrophoneButton", () => ({
     return null;
   },
 }));
-let mockSettings: Record<string, unknown> = { appName: "Onyx" };
+let mockSettings: Record<string, unknown> = { appName: "Fora" };
 jest.mock("@/lib/settings/hooks", () => ({
   useSettings: () => mockSettings,
 }));
@@ -288,7 +288,7 @@ beforeEach(() => {
   mockProjectsContext.currentMessageFiles = [];
   mockProjectsContext.setCurrentMessageFiles.mockClear();
   mockChatId = null;
-  mockSettings = { appName: "Onyx" };
+  mockSettings = { appName: "Fora" };
   mockHandoff = NO_HANDOFF;
 });
 
@@ -2195,7 +2195,7 @@ test("an unlocked composer has no mask", () => {
 describe("the playground's read-only week", () => {
   beforeEach(() => {
     mockSettings = {
-      appName: "Onyx",
+      appName: "Fora",
       is_playground: true,
       application_status: "read_only",
     };

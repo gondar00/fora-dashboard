@@ -195,7 +195,7 @@ def handle_message(
             # alerts instead of hiding in WARN noise.
             logger.error(
                 "respond_member_group_list is configured but no entries resolved; "
-                "OnyxBot will be silent in this channel until lookups recover"
+                "ForaBot will be silent in this channel until lookups recover"
             )
 
     # Invocation gate: drop non-allowlisted senders before emitting telemetry or
@@ -234,17 +234,17 @@ def handle_message(
     # Only default config can be disabled.
     # If channel config is disabled, bot should not respond to this message (including DMs)
     if slack_channel_config.channel_config.get("disabled"):
-        logger.info("Skipping message: OnyxBot is disabled for this channel")
+        logger.info("Skipping message: ForaBot is disabled for this channel")
         return False
 
     # If bot should only respond to tags and is not tagged nor in a DM, skip message
     if respond_tag_only and not bypass_filters and not is_bot_dm:
-        logger.info("Skipping message: OnyxBot only responds to tags in this channel")
+        logger.info("Skipping message: ForaBot only responds to tags in this channel")
         return False
 
     send_to: list[str] | None = allowed_user_ids
 
-    # If configured to respond to team members only, then cannot be used with a /OnyxBot command
+    # If configured to respond to team members only, then cannot be used with a /ForaBot command
     # which would just respond to the sender
     if send_to and is_slash_command:
         if sender_id:
@@ -252,7 +252,7 @@ def handle_message(
                 client=client,
                 channel=channel,
                 receiver_ids=[sender_id],
-                text="The OnyxBot slash command is not enabled for this channel",
+                text="The ForaBot slash command is not enabled for this channel",
                 thread_ts=None,
             )
 
@@ -318,7 +318,7 @@ def handle_message(
                             if e.error_code == OnyxErrorCode.UNAUTHORIZED
                             else "We weren't able to respond because your email "
                             "address is not allowed in this workspace. Please "
-                            "contact your Onyx administrator."
+                            "contact your Fora administrator."
                         ),
                         ephemeral=True,
                     )

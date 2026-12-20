@@ -79,7 +79,7 @@ test("an editing URL has no icon", () => {
   expect(screen.queryByRole("button")).toBeNull();
 });
 
-test("a URL that Onyx checks shows a spinner and cannot change", async () => {
+test("a URL that Fora checks shows a spinner and cannot change", async () => {
   const { user, input, onCheck, onCancel } = renderInput("checking");
   expect(screen.getByRole("status", { name: add.detecting })).toBeVisible();
   // Read-only, not disabled, so focus stays in the field.
@@ -104,7 +104,7 @@ test("Escape cancels the edit", async () => {
 });
 
 test("a disabled URL turns its icons off, and the error shows under it", () => {
-  renderInput("checked", { disabled: true, error: "Onyx cannot reach it." });
+  renderInput("checked", { disabled: true, error: "Fora cannot reach it." });
   expect(screen.getByRole("button", { name: add.editUrl })).toBeDisabled();
-  expect(screen.getByText("Onyx cannot reach it.")).toBeVisible();
+  expect(screen.getByText("Fora cannot reach it.")).toBeVisible();
 });

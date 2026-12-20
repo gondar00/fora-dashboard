@@ -386,10 +386,10 @@ describe("catalog sign-in", () => {
   });
 
   test.each([
-    ["with Onyx's client", true, "onyx"],
-    ["without Onyx's client", false, "own"],
+    ["with Fora's client", true, "onyx"],
+    ["without Fora's client", false, "own"],
   ] as const)(
-    "a saved Onyx client of an entry %s reads as %s",
+    "a saved Fora client of an entry %s reads as %s",
     (_, available, client) => {
       const draft = signInDraftFromDetail(ONYX_CLIENT, {
         needs_oauth_client: true,
