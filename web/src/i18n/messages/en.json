@@ -11611,7 +11611,7 @@
         "title": "Welcome to {appName}"
       },
       "welcomeSubtitle": {
-        "text": "Your open source AI platform for work"
+        "text": "Your AI platform for work"
       },
       "workEmailField": {
         "label": "Work Email"
@@ -11703,7 +11703,7 @@
           "text": "The playground ends after the trial and can't become your long-term workspace."
         },
         "selfHost": {
-          "description": "Community Edition, free and open source",
+          "description": "Self-hosted edition",
           "title": "Host it yourself"
         }
       },
@@ -15007,7 +15007,7 @@
       }
     },
     "appFooter": {
-      "slogan": "Open Source AI Platform"
+      "slogan": "AI Platform"
     },
     "states": {
       "noItems": {
