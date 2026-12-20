@@ -24,7 +24,7 @@ jobs:
             git pull origin main
             cd deployment/docker_compose
             sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml build
-            sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml up -d
-            sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml ps
+            sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml -f docker-compose.ssl.yml up -d
+            sudo docker-compose -f docker-compose.yml -f docker-compose.onyx-lite.yml -f docker-compose.ssl.yml ps
           script_stop: true
           command_timeout: 30m
