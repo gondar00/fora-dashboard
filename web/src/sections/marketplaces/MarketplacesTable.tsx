@@ -308,7 +308,7 @@ const FIXED_ICON = {
 const FIXED_SYNC = {
   library: "uploadOnly",
   upload: "uploadOnly",
-  builtin: "managedByOnyx",
+  builtin: "managedByFora",
 } as const satisfies Record<FixedOriginKind, string>;
 
 interface MarketplacesTableProps {

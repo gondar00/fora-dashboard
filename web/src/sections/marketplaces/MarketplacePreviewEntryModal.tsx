@@ -69,7 +69,7 @@ export default function MarketplacePreviewEntryModal({
               </Text>
             )}
             {entry.warnings.length > 0 && (
-              <PreviewSection title={t("skippedByOnyx")}>
+              <PreviewSection title={t("skippedByFora")}>
                 <PluginWarningList warnings={entry.warnings} />
               </PreviewSection>
             )}

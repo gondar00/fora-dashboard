@@ -41,7 +41,7 @@ export default function SidePanelHeader({
           prominence="tertiary"
           icon={SvgExternalLink}
           onClick={handleOpenInOnyx}
-          tooltip={t("nrf.sidePanelHeader.openInOnyxButton.tooltip", {
+          tooltip={t("nrf.sidePanelHeader.openInForaButton.tooltip", {
             appName,
           })}
         />

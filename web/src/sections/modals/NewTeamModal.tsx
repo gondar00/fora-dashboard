@@ -196,7 +196,7 @@ export default function NewTeamModal() {
               width="full"
               rightIcon={SvgArrowRight}
             >
-              {t("tryOnyxButton.label")}
+              {t("tryForaButton.label")}
             </Button>
           ) : (
             <>
