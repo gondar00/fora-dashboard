@@ -40,7 +40,7 @@ interface ViewConfig {
   showBackButton: boolean;
 }
 
-const SUPPORT_EMAIL = "support@onyx.app";
+const SUPPORT_EMAIL = "support@fora.run";
 
 function FooterLinks({
   hasSubscription,

@@ -76,7 +76,7 @@ export function nodeLabel(
 }
 
 export const SIZING_GUIDE_URL =
-  "https://docs.onyx.app/deployment/getting_started/resourcing";
+  "https://docs.fora.run/deployment/getting_started/resourcing";
 
 /** A count in compact notation, split into the number and its suffix ("24.1", "M"). */
 export function compactParts(value: number, locale: string): [string, string] {

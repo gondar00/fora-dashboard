@@ -12,7 +12,7 @@ import { NewTenantInfo } from "@/lib/types";
 import { InputErrorText, toast } from "@opal/layouts";
 import type { ErrorResponseBody } from "@/lib/fetcher";
 
-const APP_DOMAIN = process.env.NEXT_PUBLIC_APP_DOMAIN || "onyx.app";
+const APP_DOMAIN = process.env.NEXT_PUBLIC_APP_DOMAIN || "fora.run";
 
 export interface NewTenantModalProps {
   tenantInfo: NewTenantInfo;

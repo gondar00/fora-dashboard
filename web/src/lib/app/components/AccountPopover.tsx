@@ -164,7 +164,7 @@ function useSettingsItems({
           id: "help-faq",
           icon: SvgHelpCircle,
           title: t("helpFaq.label"),
-          href: "https://docs.onyx.app",
+          href: "https://docs.fora.run",
           target: "_blank",
         },
         ...(enterpriseSettings?.custom_help_link_url

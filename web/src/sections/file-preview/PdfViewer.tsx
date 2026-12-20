@@ -16,7 +16,7 @@ import { useDirection } from "@radix-ui/react-direction";
 import {
   Button,
   Dropdown,
-  OnyxLoader,
+  ForaLoader,
   SelectCard,
   Text,
 } from "@opal/components";
@@ -218,7 +218,7 @@ export default function PdfViewer({ blob, onError }: PdfViewerProps) {
 
   const loader = (
     <Section>
-      <OnyxLoader size={32} />
+      <ForaLoader size={32} />
     </Section>
   );
 

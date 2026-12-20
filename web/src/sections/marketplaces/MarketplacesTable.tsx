@@ -23,7 +23,7 @@ import {
   SvgUsers,
   SvgTrash,
 } from "@opal/icons";
-import { SvgGitHub, SvgOnyxLogo } from "@opal/logos";
+import { SvgGitHub, SvgForaLogo } from "@opal/logos";
 import type { IconFunctionComponent } from "@opal/types";
 import { searchItems } from "@/lib/customize/catalog";
 import {
@@ -301,7 +301,7 @@ type MarketplaceRow =
 const FIXED_ICON = {
   library: SvgOrganization,
   upload: SvgUsers,
-  builtin: SvgOnyxLogo,
+  builtin: SvgForaLogo,
 } as const satisfies Record<FixedOriginKind, IconFunctionComponent>;
 
 /** What the Sync column says for a marketplace that does not sync. */

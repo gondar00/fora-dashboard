@@ -19,7 +19,7 @@ import {
   SvgGlobe,
   SvgHistory,
   SvgLinkedDots,
-  SvgOnyxOctagon,
+  SvgForaOctagon,
   SvgPaintBrush,
   SvgProgressBars,
   SvgPieChart,
@@ -171,7 +171,7 @@ export const ADMIN_ROUTES = {
 
   AGENTS: {
     path: "/admin/agents",
-    icon: SvgOnyxOctagon,
+    icon: SvgForaOctagon,
     title: "Agents",
     sidebarLabel: "Agents",
     requiredPermission: Permission.MANAGE_AGENTS,

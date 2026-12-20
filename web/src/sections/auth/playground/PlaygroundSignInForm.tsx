@@ -2,7 +2,7 @@
 
 import { Divider, MessageCard, Text } from "@opal/components";
 import { AuthLayouts, Section } from "@opal/layouts";
-import { SvgOnyxLogo } from "@opal/logos";
+import { SvgForaLogo } from "@opal/logos";
 import { markdown } from "@opal/utils";
 import MagicLinkSignIn from "@/app/auth/login/MagicLinkSignIn";
 import { SignInButton } from "@/lib/auth/components";
@@ -50,7 +50,7 @@ export default function PlaygroundSignInForm({
         />
       )}
       <Section alignItems="start" gap={4} height="fit">
-        <SvgOnyxLogo size={40} className="text-theme-primary-05" />
+        <SvgForaLogo size={40} className="text-theme-primary-05" />
         <Section alignItems="start" gap={1} height="fit">
           <Text as="h1" font="heading-headline" color="text-05">
             {t("playground.heading.title")}

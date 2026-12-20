@@ -15,7 +15,7 @@ export function useCustomFooterContent(): string {
   const t = useTranslations("common.appFooter");
   return (
     settings.enterprise?.custom_lower_disclaimer_content ||
-    `[Onyx ${settings.version ?? "dev"}](https://www.onyx.app/) - ${t("slogan")}`
+    `[Fora ${settings.version ?? "dev"}](https://www.fora.run/) - ${t("slogan")}`
   );
 }
 

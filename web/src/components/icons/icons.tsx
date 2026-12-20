@@ -149,7 +149,7 @@ export const MacIcon = ({
     </svg>
   );
 };
-export const OnyxLogoTypeIcon = ({
+export const ForaLogoTypeIcon = ({
   size = 16,
   className = defaultTailwindCSS,
 }: IconProps) => {

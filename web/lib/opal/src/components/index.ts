@@ -318,8 +318,8 @@ export {
 
 /* Loader */
 export {
-  OnyxLoader,
-  type OnyxLoaderProps,
+  ForaLoader,
+  type ForaLoaderProps,
   type LoaderColor,
 } from "@opal/components/loader/components";
 

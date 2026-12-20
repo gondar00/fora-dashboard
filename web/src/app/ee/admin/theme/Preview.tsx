@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import type { Components } from "react-markdown";
 import { ensureHrefProtocol } from "@/lib/utils";
 import { cn, richNodes } from "@opal/utils";
-import { SvgOnyxLogo } from "@opal/logos";
+import { SvgForaLogo } from "@opal/logos";
 import MinimalMarkdown from "@/components/chat/MinimalMarkdown";
 
 const previewMarkdownComponents = {
@@ -79,7 +79,7 @@ function PreviewLogo({
       className={cn("shrink-0 rounded-full", className)}
     />
   ) : (
-    <SvgOnyxLogo size={size} className={cn("shrink-0", className)} />
+    <SvgForaLogo size={size} className={cn("shrink-0", className)} />
   );
 }
 
@@ -201,7 +201,7 @@ function PreviewStart({
                 font="main-ui-action"
                 color="text-04"
               >
-                {applicationDisplayName || "Onyx"}
+                {applicationDisplayName || "Fora"}
               </Text>
             )}
           </div>

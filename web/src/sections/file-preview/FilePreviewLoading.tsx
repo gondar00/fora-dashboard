@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { OnyxLoader, Text } from "@opal/components";
+import { ForaLoader, Text } from "@opal/components";
 import { Section } from "@opal/layouts";
 import type { RichStr } from "@opal/types";
 
@@ -20,7 +20,7 @@ export function FilePreviewLoading({ status }: FilePreviewLoadingProps) {
   }, []);
   return (
     <Section gap={1}>
-      {visible && <OnyxLoader size={32} />}
+      {visible && <ForaLoader size={32} />}
       <div aria-live="polite">
         {visible && status && (
           <Text as="p" font="secondary-body" color="text-03">

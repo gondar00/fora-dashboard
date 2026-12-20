@@ -1,6 +1,6 @@
 import type { IconProps } from "@opal/types";
 
-const SvgOnyxOctagon = ({ size, ...props }: IconProps) => (
+const SvgForaOctagon = ({ size, ...props }: IconProps) => (
   <svg
     width={size}
     height={size}
@@ -10,14 +10,28 @@ const SvgOnyxOctagon = ({ size, ...props }: IconProps) => (
     stroke="currentColor"
     {...props}
   >
-    <g>
-      <path
-        d="M4.5 2.50002L8 1.00002L11.5 2.50002M13.5 4.50002L15 8.00001L13.5 11.5M11.5 13.5L8 15L4.5 13.5M2.5 11.5L1 8L2.5 4.50002"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </g>
+    <rect
+      x="1.5"
+      y="1.5"
+      width="13"
+      height="13"
+      rx="3"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <text
+      x="8"
+      y="12"
+      textAnchor="middle"
+      fill="currentColor"
+      stroke="none"
+      fontFamily="var(--font-hanken-grotesk), -apple-system, sans-serif"
+      fontSize="10"
+      fontWeight="800"
+    >
+      F
+    </text>
   </svg>
 );
-export default SvgOnyxOctagon;
+export default SvgForaOctagon;

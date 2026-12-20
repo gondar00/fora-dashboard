@@ -80,7 +80,7 @@ import { useProviderNames } from "@/lib/languageModels/useProviderNames";
 import {
   SvgArrowExchange,
   SvgChevronLeft,
-  SvgOnyxOctagon,
+  SvgForaOctagon,
   SvgOrganization,
   SvgPlusCircle,
   SvgRefreshCw,
@@ -89,7 +89,7 @@ import {
   SvgUsers,
   SvgX,
 } from "@opal/icons";
-import SvgOnyxLogo from "@opal/logos/onyx-logo";
+import SvgForaLogo from "@opal/logos/onyx-logo";
 import { Card, Tabs, useCreateModal, type BadgeProps } from "@opal/components";
 import {
   useDefaultRoleBadges,
@@ -537,7 +537,7 @@ export function ModelAccessField() {
               <div className="w-full p-2">
                 <Content
                   font="main-ui-action"
-                  icon={SvgOnyxOctagon}
+                  icon={SvgForaOctagon}
                   title={t("access.noAgents.title")}
                   description={t("access.noAgents.description")}
                 />
@@ -1519,7 +1519,7 @@ export function ModalWrapper<T extends BaseLLMFormValues = BaseLLMFormValues>({
         <Modal.Header
           icon={heading.providerIcon}
           moreIcon1={SvgArrowExchange}
-          moreIcon2={SvgOnyxLogo}
+          moreIcon2={SvgForaLogo}
           title={heading.title}
           description={heading.description}
           onClose={onClose}

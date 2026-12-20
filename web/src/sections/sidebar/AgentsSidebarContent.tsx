@@ -18,7 +18,7 @@ import { SidebarTab } from "@opal/components";
 import { SidebarLayouts, toast } from "@opal/layouts";
 import { SidebarLoader } from "@opal/loaders";
 import { useNavigation } from "@opal/navigation";
-import { SvgOnyxOctagon } from "@opal/icons";
+import { SvgForaOctagon } from "@opal/icons";
 import type { MinimalAgent } from "@/lib/agents/types";
 import { AgentButton } from "@/lib/agents/components";
 import { useAgents, useActiveAgent, usePinnedAgents } from "@/lib/agents/hooks";
@@ -115,7 +115,7 @@ export default function AgentsSidebarContent({
     <SidebarLayouts.Body scrollKey="agents-sidebar">
       <SidebarLayouts.Section>
         <SidebarTab
-          icon={SvgOnyxOctagon}
+          icon={SvgForaOctagon}
           {...navigation.linkTo("/app/agents", { scroll: false })}
           selected={appPosition.isMoreAgents()}
         >

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Card, OnyxLoader } from "@opal/components";
+import { Button, Card, ForaLoader } from "@opal/components";
 import { IllustrationContent, Section } from "@opal/layouts";
 import { SvgConnected, SvgPlugBroken } from "@opal/illustrations";
 import { loadPage, useNavigation, useSearchParams } from "@opal/navigation";
@@ -90,7 +90,7 @@ function IntegrationOAuthCallbackContent() {
           <Section alignItems="stretch" gap={4} height="auto">
             {state.phase === "processing" && (
               <Section gap={3} height="auto" padding={5}>
-                <OnyxLoader />
+                <ForaLoader />
                 <IllustrationContent title={t("processing")} />
               </Section>
             )}

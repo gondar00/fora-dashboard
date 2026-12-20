@@ -1,8 +1,8 @@
-import SvgOnyxLogo from "@opal/logos/onyx-logo";
-import SvgOnyxWordmark from "@opal/logos/onyx-wordmark";
+import SvgForaLogo from "@opal/logos/onyx-logo";
+import SvgForaWordmark from "@opal/logos/onyx-wordmark";
 import { cn } from "@opal/utils";
 
-interface OnyxLogoWordmarkProps {
+interface ForaLogoWordmarkProps {
   size?: number;
   className?: string;
 }
@@ -11,10 +11,10 @@ interface OnyxLogoWordmarkProps {
 // This ratio is not some random, magical number; it is available on Figma.
 const HEIGHT_TO_GAP_RATIO = 5 / 16;
 
-const SvgOnyxLogoWordmark = ({
+const SvgForaLogoWordmark = ({
   size: height,
   className,
-}: OnyxLogoWordmarkProps) => {
+}: ForaLogoWordmarkProps) => {
   const gap = height != null ? height * HEIGHT_TO_GAP_RATIO : undefined;
 
   return (
@@ -22,9 +22,9 @@ const SvgOnyxLogoWordmark = ({
       className={cn(`flex flex-row items-center`, className)}
       style={{ gap }}
     >
-      <SvgOnyxLogo size={height} />
-      <SvgOnyxWordmark size={height} />
+      <SvgForaLogo size={height} />
+      <SvgForaWordmark size={height} />
     </div>
   );
 };
-export default SvgOnyxLogoWordmark;
+export default SvgForaLogoWordmark;

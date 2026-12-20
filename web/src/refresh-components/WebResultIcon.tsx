@@ -4,7 +4,7 @@ import { ValidSources } from "@/lib/connectors/types/source";
 import { getSourceMetadata } from "@/lib/connectors/utils";
 import type { OnyxDocument } from "@/lib/search/types";
 import type { IconFunctionComponent, IconProps } from "@opal/types";
-import { SvgOnyxLogo, SvgGitHub } from "@opal/logos";
+import { SvgForaLogo, SvgGitHub } from "@opal/logos";
 import { faviconIcon } from "@/lib/timeline/components/bodies/favicon";
 
 function hostnameOf(url: string): string | null {
@@ -25,8 +25,8 @@ export function WebResultIcon({
   className?: string;
 }) {
   const hostname = hostnameOf(url);
-  if (hostname === "onyx.app" || hostname?.endsWith(".onyx.app"))
-    return <SvgOnyxLogo size={size} className={className} />;
+  if (hostname === "fora.run" || hostname?.endsWith(".fora.run"))
+    return <SvgForaLogo size={size} className={className} />;
   if (hostname === "github.com" || hostname?.endsWith(".github.com"))
     return <SvgGitHub size={size} className={className} />;
   const Favicon = faviconIcon(url);

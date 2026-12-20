@@ -6,7 +6,7 @@ import { useSettings } from "@/lib/settings/hooks";
 import { DEFAULT_LOGO_SIZE_PX } from "@/lib/constants";
 import { Section } from "@opal/layouts";
 import { cn } from "@opal/utils";
-import { SvgOnyxLogo, SvgOnyxLogoWordmark, SvgOnyxWordmark } from "@opal/logos";
+import { SvgForaLogo, SvgForaLogoWordmark, SvgForaWordmark } from "@opal/logos";
 import { IconProps } from "@opal/types";
 
 export type LogoProps = IconProps;
@@ -23,7 +23,7 @@ export function Logo({ size, className, style }: LogoProps) {
 
   if (!logoUrl) {
     return (
-      <SvgOnyxLogo
+      <SvgForaLogo
         size={resolvedSize}
         className={cn("shrink-0", className)}
         style={style}
@@ -101,7 +101,7 @@ export function FoldableLogo({ folded, size, className }: FoldableLogoProps) {
   if (!applicationName) {
     if (folded) return <Logo size={resolvedSize} className={className} />;
     if (!logoUrl) {
-      return <SvgOnyxLogoWordmark size={resolvedSize} className={className} />;
+      return <SvgForaLogoWordmark size={resolvedSize} className={className} />;
     }
     return (
       <Section
@@ -113,7 +113,7 @@ export function FoldableLogo({ folded, size, className }: FoldableLogoProps) {
         height="fit"
       >
         <Logo size={resolvedSize} className={className} />
-        <SvgOnyxWordmark size={resolvedSize} />
+        <SvgForaWordmark size={resolvedSize} />
       </Section>
     );
   }
@@ -151,7 +151,7 @@ export function SidebarWordmark({ size }: { size: number }) {
   const applicationName = enterprise?.application_name;
 
   if (!applicationName) {
-    return <SvgOnyxWordmark size={size} />;
+    return <SvgForaWordmark size={size} />;
   }
 
   return (

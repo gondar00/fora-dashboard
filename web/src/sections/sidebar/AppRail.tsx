@@ -8,7 +8,7 @@ import { isPlainClick, type LinkProps } from "@opal/navigation";
 import {
   SvgClock,
   SvgBubbleText,
-  SvgOnyxOctagon,
+  SvgForaOctagon,
   SvgSettings,
   SvgActions,
 } from "@opal/icons";
@@ -123,7 +123,7 @@ export default function AppRail() {
       {peekTab(
         "agents",
         <SidebarTab
-          icon={SvgOnyxOctagon}
+          icon={SvgForaOctagon}
           {...tab("agents")}
           selected={activeWindow === "agents"}
         >

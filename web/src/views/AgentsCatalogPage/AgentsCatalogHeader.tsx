@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@opal/components";
 import type { UseSearchableGridReturn } from "@opal/hooks";
-import { SvgOnyxOctagon, SvgPlus } from "@opal/icons";
+import { SvgForaOctagon, SvgPlus } from "@opal/icons";
 import { Section, SettingsLayouts } from "@opal/layouts";
 import { useNavigation } from "@opal/navigation";
 import { GridSearchInput } from "@/lib/common/components";
@@ -37,7 +37,7 @@ export default function AgentsCatalogHeader({
   const canCreateAgent = hasPermission(permissions, Permission.ADD_AGENTS);
   return (
     <SettingsLayouts.Header
-      icon={SvgOnyxOctagon}
+      icon={SvgForaOctagon}
       title={t("navigation.header.title")}
       stackActionsOnMobile
       actions={[

@@ -15,7 +15,7 @@ import { Button } from "@opal/components";
 import { InputTypeIn } from "@opal/components";
 import { InputHorizontal, InputVertical, toast, Section } from "@opal/layouts";
 import { InputMultiSelectField, InputSwitchField } from "@opal/form";
-import { SvgKey, SvgLogOut, SvgOnyxOctagon, SvgUsers } from "@opal/icons";
+import { SvgKey, SvgLogOut, SvgForaOctagon, SvgUsers } from "@opal/icons";
 import useGroups from "@/hooks/useGroups";
 import { useAdminAgents } from "@/lib/agents/hooks";
 import { Dropdown } from "@opal/components";
@@ -51,7 +51,7 @@ export default function ApiKeyFormModal({
       agents.map((agent) => ({
         value: String(agent.id),
         title: agent.name,
-        icon: SvgOnyxOctagon,
+        icon: SvgForaOctagon,
       })),
     [agents]
   );

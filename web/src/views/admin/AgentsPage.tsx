@@ -1,7 +1,7 @@
 "use client";
 
 import { useNavigation } from "@opal/navigation";
-import { SvgOnyxOctagon, SvgPlus } from "@opal/icons";
+import { SvgForaOctagon, SvgPlus } from "@opal/icons";
 import { Button } from "@opal/components";
 import { SettingsLayouts } from "@opal/layouts";
 import { useTranslations } from "next-intl";
@@ -17,7 +17,7 @@ export default function AgentsPage() {
       <SettingsLayouts.Header
         title={t("header.title")}
         description={t("header.description")}
-        icon={SvgOnyxOctagon}
+        icon={SvgForaOctagon}
         actions={[
           <Button
             key="primary"

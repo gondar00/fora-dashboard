@@ -19,7 +19,7 @@ import {
   SvgTextLines,
   SvgUnplug,
 } from "@opal/icons";
-import { OnyxLoader } from "@opal/components";
+import { ForaLoader } from "@opal/components";
 import type { IconFunctionComponent, IconProps } from "@opal/types";
 
 // A thinking step's mark: a plain 0.5rem circle with a 1px line inside the
@@ -36,7 +36,7 @@ function ThinkingMark({ style, ...props }: IconProps) {
 }
 
 function RunningMark({ size = 16 }: IconProps) {
-  return <OnyxLoader size={size} color="inherit" />;
+  return <ForaLoader size={size} color="inherit" />;
 }
 
 // Red on its own: a failed step's row keeps the default colours. The colour
