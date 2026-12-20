@@ -56,14 +56,28 @@ function ForaLoader({ size = 64, color = "border-02" }: ForaLoaderProps) {
           xmlns="http://www.w3.org/2000/svg"
           className="opal-loader-layer opal-loader-outline"
         >
-          <rect
-            x="4"
-            y="4"
-            width="56"
-            height="56"
-            rx="12"
+          <path
+            d="M32 6C32 6 37 19 37 26C37 29.5 34.8 32 32 32C29.2 32 27 29.5 27 26C27 19 32 6 32 6Z"
             stroke="currentColor"
-            strokeWidth="2.5"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M32 58C32 58 27 45 27 38C27 34.5 29.2 32 32 32C34.8 32 37 34.5 37 38C37 45 32 58 32 58Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M6 32C6 32 19 27 26 27C29.5 27 32 29.2 32 32C32 34.8 29.5 37 26 37C19 37 6 32 6 32Z"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M58 32C58 32 45 37 38 37C34.5 37 32 34.8 32 32C32 29.2 34.5 27 38 27C45 27 58 32 58 32Z"
+            stroke="currentColor"
+            strokeWidth="2"
             strokeLinecap="round"
           />
         </svg>
@@ -75,18 +89,22 @@ function ForaLoader({ size = 64, color = "border-02" }: ForaLoaderProps) {
           xmlns="http://www.w3.org/2000/svg"
           className="opal-loader-layer opal-loader-mark"
         >
-          <rect width="64" height="64" rx="14" fill="currentColor" />
-          <text
-            x="32"
-            y="46"
-            textAnchor="middle"
-            fontFamily="var(--font-hanken-grotesk), -apple-system, sans-serif"
-            fontSize="40"
-            fontWeight="800"
-            fill="white"
-          >
-            F
-          </text>
+          <path
+            d="M32 6C32 6 37 19 37 26C37 29.5 34.8 32 32 32C29.2 32 27 29.5 27 26C27 19 32 6 32 6Z"
+            fill="currentColor"
+          />
+          <path
+            d="M32 58C32 58 27 45 27 38C27 34.5 29.2 32 32 32C34.8 32 37 34.5 37 38C37 45 32 58 32 58Z"
+            fill="currentColor"
+          />
+          <path
+            d="M6 32C6 32 19 27 26 27C29.5 27 32 29.2 32 32C32 34.8 29.5 37 26 37C19 37 6 32 6 32Z"
+            fill="currentColor"
+          />
+          <path
+            d="M58 32C58 32 45 37 38 37C34.5 37 32 34.8 32 32C32 29.2 34.5 27 38 27C45 27 58 32 58 32Z"
+            fill="currentColor"
+          />
         </svg>
       </div>
     </div>
